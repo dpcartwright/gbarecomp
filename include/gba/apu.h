@@ -1,10 +1,10 @@
 /*
  * apu.h — GBA audio (APU) for the gbarecomp runtime.
  *
- * The two Direct Sound FIFOs (A/B: signed 8-bit samples, 8 x 32-bit words
- * each), SOUNDCNT_H/X and SOUNDBIAS, and a mixer that writes stereo int16 at
- * 32768 Hz into an output ring. The PSG registers are latched but the PSG
- * channels are not emulated. translate copies apu.c into the generated
+ * Four PSG channels (square with sweep, square, wave, noise), the two
+ * Direct Sound FIFOs (A/B: signed 8-bit samples, 8 x 32-bit words each),
+ * SOUNDCNT_L/H/X and SOUNDBIAS, and a mixer that writes stereo int16 at
+ * 32768 Hz into an output ring. translate copies apu.c into the generated
  * project beside runtime.c/display.c and apu.h into gba/.
  *
  * Direct Sound follows GBATEK's description of the FIFO timing mode: on
@@ -30,9 +30,9 @@ extern "C" {
 
 /* Size of the block apu_snapshot_save writes and apu_snapshot_load reads
  * (little-endian fields in a fixed order; apu.c checks it at compile time). */
-#define APU_SNAPSHOT_BYTES 204u
+#define APU_SNAPSHOT_BYTES 596u
 
-/* Reset the APU to power-on state (FIFOs empty, registers
+/* Reset the APU to power-on state (channels off, FIFOs empty, registers
  * zero) and empty the output ring. */
 void apu_init(void);
 
